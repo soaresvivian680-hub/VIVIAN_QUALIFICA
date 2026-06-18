@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Erro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #99127e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #1c1e21;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #606770;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            color: #1c1e21;
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        .erro {
+            background: #fff5f5;
+            border-left: 4px solid #e03131;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .erro .info-value {
+            color: #e03131;
+            font-weight: 600;
+        }
+
+        #detalhes {
+            display: none;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #495057;
+            white-space: pre-line;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #166fe5;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Relatório de Erro</h1>
+        
+        <div class="info">
+            <div class="info-label">Nome do programa</div>
+            <div class="info-value">Sistema Financeiro v2.4.1</div>
+        </div>
+
+        <div class="info">
+            <div class="info-label">Sistema Operacional</div>
+            <div class="info-value">Windows 11 Pro 64-bit</div>
+        </div>
+
+        <div class="info">
+            <div class="info-label">Memória RAM</div>
+            <div class="info-value">16 GB DDR4</div>
+        </div>
+
+        <div class="info">
+            <div class="info-label">Processador</div>
+            <div class="info-value">Intel Core i7-12700H @ 2.30GHz</div>
+        </div>
+
+        <div class="erro">
+            <div class="info-label">Mensagem de erro</div>
+            <div class="info-value">NullPointerException: Falha ao acessar recurso de banco de dados</div>
+        </div>
+
+        <button onclick="mostrarDetalhes()">Mostrar Detalhes</button>
+
+        <div id="detalhes">Stack Trace:
+at DatabaseConnection.connect(DatabaseConnection.java:45)
+at UserService.getUserData(UserService.java:112)
+at MainApplication.run(MainApplication.java:23)
+
+Timestamp: 2026-06-17 14:32:01
+Error Code: 0x80004005
+Thread ID: 0x1A3C</div>
+    </div>
+
+    <script>
+        function mostrarDetalhes() {
+            let detalhes = document.getElementById("detalhes");
+            let botao = document.querySelector("button");
+
+            if (detalhes.style.display == "none" || detalhes.style.display == "") {
+                detalhes.style.display = "block";
+                botao.textContent = "Ocultar Detalhes";
+            } else {
+                detalhes.style.display = "none";
+                botao.textContent = "Mostrar Detalhes";
+            }
+        }
+    </script>
+</body>
+</html>
